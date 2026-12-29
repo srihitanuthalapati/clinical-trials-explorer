@@ -1,41 +1,47 @@
 # Clinical Trials Explorer
 
-An interactive dashboard for exploring clinical research trends using live data from the [ClinicalTrials.gov API](https://clinicaltrials.gov/data-api/api).
+A dashboard for comparing pharma pipelines and exploring clinical trials, using live data from [ClinicalTrials.gov](https://clinicaltrials.gov/data-api/api).
 
-### Competitive Landscape
-Pick a therapeutic area and 2–4 pharma sponsors (e.g. Johnson & Johnson vs. Pfizer vs. Merck) to see:
+**[Try the live demo](https://clinical-trials-explorer.streamlit.app/)**
 
-- An auto-generated **key takeaways** summary: who leads late-stage, who's growing fastest, who's most global
-- A **scorecard** of total, active, and late-stage trials, plus 3-year growth in trial starts
-- **Pipeline by phase** side by side
-- **Momentum**: trials started per year over the last decade
-- A **geography heatmap** of where each company runs trials
+*If the app is asleep, click "Yes, get this app back up!" and give it a minute.*
 
-Sponsor presets map each company to its main trial-running entities (e.g. J&J → Janssen) so counts aren't undercounted.
+![Dashboard comparing lung cancer trials at Johnson & Johnson, Pfizer, and Merck](screenshot.png)
 
-### Explore Trials
-Search by condition, sponsor, or keyword to see:
+## What it does
 
-- Trial counts by **phase** and **status**
-- **Trends** in trials started per year
-- **Top lead sponsors** in a therapeutic area
-- A **world map** of where trials run
-- A searchable table of trials with links, exportable to CSV
+**Competitive Landscape:** pick a condition and compare 2 to 4 of 10 pharma companies.
 
-**Live demo:** _add your Streamlit Cloud link here_
+- Scorecards with active trials, late-stage trials, 3-year growth, and number of countries
+- Auto-generated takeaways, like who has the deepest late-stage pipeline
+- Charts for pipeline by phase, trials started per year, and top countries
 
-## Tech stack
-Python · Streamlit · pandas · Plotly · REST API (ClinicalTrials.gov v2)
+**Explore Trials:** search by condition, sponsor, or keyword.
 
-## Run locally
+- Filter by status and phase
+- See trends over time, top sponsors, and a world map of trial locations
+- Open any trial on ClinicalTrials.gov or download the results as a CSV
+
+## How it works
+
+The app pulls up to 5,000 trials per search from the ClinicalTrials.gov v2 API, following page tokens until it reaches the limit you set or runs out of results. It flattens each study's nested JSON into a pandas DataFrame and caches results for an hour so repeat searches load fast.
+
+Big companies often run trials under other names, so the app matches some of them to their main entities. For example, Johnson & Johnson also includes Janssen.
+
+## Built with
+
+Python, Streamlit, pandas, Plotly
+
+## Run it locally
+
 ```bash
+git clone https://github.com/srihitanuthalapati/clinical-trials-explorer.git
+cd clinical-trials-explorer
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## How it works
-The app queries the ClinicalTrials.gov v2 `/studies` endpoint, follows `nextPageToken` pagination, and flattens each study's nested JSON (identification, status, design, sponsor, and location modules) into a pandas DataFrame. Results are cached for an hour to limit API calls.
+## What's next
 
-## Ideas for next steps
-- Track average time from start to completion by phase
-- Add NLP topic clustering on trial titles
+- Compare how long trials take by phase
+- Group similar trials by topic using their titles
